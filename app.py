@@ -215,6 +215,12 @@ def mostrar_descarga(muestra, control, anios):
         st.code(datos.RECURSO, language=None)
 
 
+# ---------------------------------------------------------------
+# Programa principal
+# 1) Barra lateral: fuente de datos y filtros.
+# 2) Título y cuatro indicadores de la selección.
+# 3) Pestañas Evolución, Territorio, Tamaño y Descarga.
+# ---------------------------------------------------------------
 with st.sidebar:
     base, control = elegir_fuente()
     muestra, periodo = elegir_filtros(base)
@@ -224,6 +230,7 @@ anios = str(inicio)
 if inicio != fin:
     anios = f"{inicio}–{fin}"
 
+# Texto del período para el subtítulo y el nombre del CSV.
 st.title("Generación distribuida")
 st.caption(f"Región del Maule · {anios} · Inscripciones y potencia eléctrica declarada ante la SEC")
 
@@ -233,6 +240,7 @@ if muestra.empty:
     st.stop()
 
 mostrar_cifras(muestra)
+# Cada pestaña llama a su propia función.
 evolucion, territorio, tamano, descarga = st.tabs(["Evolución", "Territorio", "Tamaño", "Descarga"])
 
 with evolucion:
